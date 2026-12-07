@@ -54,7 +54,7 @@ function output_end = aoa_cluster_permutation_v2_wavelet(band,data_type) % Speci
     %Make save directory
     mkdir(save_dir)
 
-    %% Load group voltage data for selected band
+    %% Load group power data for selected band
 
     cd(data_dir)
 
