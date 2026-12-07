@@ -191,7 +191,7 @@ function output_end = aoa_cluster_permutation_v2_wavelet(band,data_type) % Speci
 
     end
 
-    %Loop over postive clusters
+    %Loop over negative clusters
     for clust = 1:length(neg_clust)
 
         %Loop over time
