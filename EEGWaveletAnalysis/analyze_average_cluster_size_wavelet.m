@@ -189,7 +189,7 @@ for band = 1:length(bands)
         result_vector(result_vector <= 20) = 0;
     end
 
-    save([currentBand '_topoplot_data_filtered' num2str(timeMin) 'ms_' num2str(electrodeMin) 'electrodes_' data_type '.mat'],'topoplot_data_filtered_voltage','creationFunction','creationDate');
+    save(['topoplot_data_filtered' num2str(timeMin) 'ms_' num2str(electrodeMin) 'electrodes_' data_type '.mat'],'topoplot_data_filtered_voltage_Alpha','topoplot_data_filtered_voltage_Beta','topoplot_data_filtered_voltage_Theta','creationFunction','creationDate');
 
     
 end 
