@@ -144,46 +144,6 @@ for band = 1:length(bands)
     title(['Clusters and Electrodes, min ' num2str(timeMin)  ' (ms), ' num2str(electrodeMin) ' electrodes, ' num2str(currentBand)])
     drawnow
 
-    % Add criterion that the timecourse must be 20ms continuous
-    for channel = 1:257
-         % Define your vector
-        vector = topoplot_data_filtered_voltage(channel,:);
-        
-        % Find the differences between consecutive elements
-        differences = diff([0 vector]);
-        
-        % Find the indices where the sequences of increasing numbers start
-        start_indices_pos = find(differences > 0);
-        
-        % Find the indices where the sequences of decreasing numbers start
-        start_indices_neg = find(differences < 0);
-        
-        % Find the indices where the sequences of increasing numbers end
-        end_indices_pos = find(differences < 0);
-        
-        % Find the indices where the sequences of decreasing numbers end
-        end_indices_neg = find(differences > 0);
-        
-        % Calculate the lengths of each sequence of increasing numbers
-        sequence_lengths_pos = end_indices_pos - start_indices_pos + 1;
-        
-        % Calculate the lengths of each sequence of decreasing numbers
-        sequence_lengths_neg = end_indices_neg - start_indices_neg + 1;
-        
-        % Initialize the result vector
-        result_vector = zeros(size(vector));
-        
-        % Assign the sequence lengths to the corresponding positions in the result vector
-        for i = 1:numel(start_indices_pos)
-            result_vector(start_indices_pos(i):end_indices_pos(i)) = sequence_lengths_pos(i);
-        end
-        
-        for i = 1:numel(start_indices_neg)
-            result_vector(start_indices_neg(i):end_indices_neg(i)) = sequence_lengths_neg(i);
-        end
-
-        result_vector(result_vector <= 20) = 0;
-    end
 
    
     save(['topoplot_data_filtered' num2str(timeMin) 'ms_' num2str(electrodeMin) 'electrodes_' data_type '.mat'],'topoplot_data_filtered_voltage_Alpha','topoplot_data_filtered_voltage_Beta','topoplot_data_filtered_voltage_Theta','creationFunction','creationDate');
