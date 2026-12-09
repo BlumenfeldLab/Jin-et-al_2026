@@ -2,7 +2,7 @@ close all
 addpath('Y:\HNCT_AoA_Study\HPC_Analyses\Cluster_Permutation_Voltage_v2')
 cd('Y:\HNCT_AoA_Study\HPC_Analyses\Cluster_Permutation_Voltage_v2')
 data_type = 'Aware_minus_Unaware_all'
-bands = {'Alpha','Beta','Theta'};
+bands = {'Alpha','Beta','Theta','Gamma','Delta'};
 timeMin = 200;
 electrodeMin = 10;
 creationFunction = 'analyze_average_cluster_size_wavelet.m';
@@ -146,7 +146,7 @@ for band = 1:length(bands)
 
 
    
-    save(['topoplot_data_filtered' num2str(timeMin) 'ms_' num2str(electrodeMin) 'electrodes_' data_type '.mat'],'topoplot_data_filtered_voltage_Alpha','topoplot_data_filtered_voltage_Beta','topoplot_data_filtered_voltage_Theta','creationFunction','creationDate');
+    save(['topoplot_data_filtered' num2str(timeMin) 'ms_' num2str(electrodeMin) 'electrodes_' data_type '.mat'],'topoplot_data_filtered_Alpha','topoplot_data_filtered_Beta','topoplot_data_filtered_Theta','topoplot_data_filtered_Delta','topoplot_data_filtered_Gamma','creationFunction','creationDate');
 
 
 end 
